@@ -4,7 +4,7 @@ Personal portfolio of Viraat Chandel, a Computer Science student interested in A
 
 ## Live website
 
-[Visit the portfolio on Vercel](https://portifoolio.vercel.app)
+[Visit the portfolio on Vercel](https://viraat-chandel-portfolio.vercel.app)
 
 ## Project files
 
