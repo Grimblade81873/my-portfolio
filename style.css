@@ -9,7 +9,8 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
   line-height: 1.6;
   background: #f8f6f0;
   color: #222923;
@@ -40,7 +41,11 @@ a:focus-visible, summary:focus-visible {
 
 /* Navigation */
 header {
-  background: #f8f6f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(248, 246, 240, 0.94);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid #d9d9cf;
 }
 
@@ -119,19 +124,21 @@ nav a:hover, footer a:hover {
 
 .button {
   display: inline-block;
-  padding: 10px 18px;
+  padding: 10px 20px;
   border: 1px solid #263027;
   border-radius: 24px;
   background: #263027;
   color: white;
-  font-weight: bold;
+  font-weight: 600;
   font-size: 15px;
   text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .button:hover {
   background: #405043;
   color: white;
+  transform: translateY(-1px);
 }
 
 .outline {
@@ -139,24 +146,32 @@ nav a:hover, footer a:hover {
   color: #263027;
 }
 
+.outline:hover {
+  background: #efeae0;
+  color: #263027;
+}
+
 /* Student profile card */
 .profile-card {
-  min-height: 300px;
-  padding: 22px;
+  padding: 28px 24px;
   border-radius: 18px;
   background: #efd6c4;
   border: 1px solid #dfbda5;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .profile-label {
   text-align: left;
   color: #75442e;
+  margin-bottom: 6px;
 }
 
 .profile-card h3 {
-  font-size: 30px;
-  margin: 20px 0 10px;
+  font-size: 28px;
+  margin: 12px 0 14px;
 }
 
 .interest-list {
@@ -201,8 +216,8 @@ nav a:hover, footer a:hover {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  align-items: start;
+  gap: 18px;
+  align-items: stretch;
 }
 
 .project-card {
@@ -210,6 +225,15 @@ nav a:hover, footer a:hover {
   border: 1px solid #d9d9cf;
   border-radius: 14px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.project-card:hover, .oss-card:hover {
+  transform: translateY(-2px);
+  border-color: #c5bfb2;
+  box-shadow: 0 8px 20px rgba(34, 41, 35, 0.06);
 }
 
 .project-heading {
@@ -236,6 +260,9 @@ nav a:hover, footer a:hover {
 
 .card-content {
   padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
 .tag {
@@ -248,6 +275,11 @@ nav a:hover, footer a:hover {
 .card-content h3 {
   font-size: 21px;
   margin-bottom: 8px;
+}
+
+.card-content > p:not(.tag) {
+  flex-grow: 1;
+  margin-bottom: 14px;
 }
 
 /* Details open when the visitor clicks the summary */
@@ -265,7 +297,7 @@ details p {
 .oss-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 18px;
   margin-top: 18px;
 }
 
@@ -276,6 +308,12 @@ details p {
   padding: 18px;
   display: flex;
   flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.oss-summary {
+  background: #f5efe4;
+  border-color: #dfcfb9;
 }
 
 .oss-card h3 {
@@ -285,16 +323,17 @@ details p {
 
 .oss-card > p:not(.tag) {
   color: #555d54;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   flex-grow: 1;
 }
 
 .oss-card code {
   font-family: Menlo, Monaco, Consolas, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   background: #efeae0;
   padding: 1px 5px;
   border-radius: 4px;
+  white-space: nowrap;
 }
 
 .oss-links {
