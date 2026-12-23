@@ -261,6 +261,50 @@ details p {
   margin: 8px 0;
 }
 
+/* Open-source contributions */
+.oss-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.oss-card {
+  background: #fffdf8;
+  border: 1px solid #d9d9cf;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.oss-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.oss-card > p:not(.tag) {
+  color: #555d54;
+  margin-bottom: 12px;
+  flex-grow: 1;
+}
+
+.oss-card code {
+  font-family: Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  background: #efeae0;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.oss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
 /* About and education */
 .about-grid {
   display: grid;
@@ -334,7 +378,7 @@ footer p {
     font-size: 48px;
   }
 
-  .project-grid {
+  .project-grid, .oss-grid {
     grid-template-columns: 1fr;
   }
 
